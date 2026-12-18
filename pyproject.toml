@@ -1,0 +1,10 @@
+[project]
+name = "melbourne-sydney-sprawl-ml"
+version = "0.1.0"
+description = "Geospatial ML analysis and forecasting of urban development sprawl across Greater Melbourne and Greater Sydney."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
