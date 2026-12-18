@@ -1,0 +1,154 @@
+{
+  "mel-west": {
+    "key": "mel-west",
+    "postcode": "3029",
+    "city": "Melbourne",
+    "name": "Tarneit & Truganina (Melbourne West)",
+    "state": "VIC",
+    "region": "City of Wyndham",
+    "lat": -37.8320,
+    "lon": 144.6950,
+    "default_radius_km": 4.0,
+    "planning_notes": "Australia's fastest-growing greenfield residential corridor inside Melbourne's Urban Growth Boundary (Wyndham West PSPs).",
+    "census_ref": {
+      "pop_2016": 91125,
+      "pop_2021": 124427,
+      "dwellings_2016": 29560,
+      "dwellings_2021": 40890,
+      "note": "ABS 2016 & 2021 Census POA 3029"
+    }
+  },
+  "mel-southeast": {
+    "key": "mel-southeast",
+    "postcode": "3978",
+    "city": "Melbourne",
+    "name": "Clyde & Clyde North (Melbourne South-East)",
+    "state": "VIC",
+    "region": "City of Casey",
+    "lat": -38.1180,
+    "lon": 145.3480,
+    "default_radius_km": 4.0,
+    "planning_notes": "Major South-East growth corridor converting farmland and market gardens into master-planned suburbs.",
+    "census_ref": {
+      "pop_2016": 19540,
+      "pop_2021": 52110,
+      "dwellings_2016": 6210,
+      "dwellings_2021": 16890,
+      "note": "ABS 2016 & 2021 Census POA 3978"
+    }
+  },
+  "mel-north": {
+    "key": "mel-north",
+    "postcode": "3064",
+    "city": "Melbourne",
+    "name": "Craigieburn & Mickleham (Melbourne North)",
+    "state": "VIC",
+    "region": "City of Hume",
+    "lat": -37.5580,
+    "lon": 144.9120,
+    "default_radius_km": 4.0,
+    "planning_notes": "Northern Melbourne UGB growth front spanning Craigieburn, Mickleham, and Kalkallo greenfield estates.",
+    "census_ref": {
+      "pop_2016": 59980,
+      "pop_2021": 89130,
+      "dwellings_2016": 19610,
+      "dwellings_2021": 29340,
+      "note": "ABS 2016 & 2021 Census POA 3064"
+    }
+  },
+  "mel-melton": {
+    "key": "mel-melton",
+    "postcode": "3335",
+    "city": "Melbourne",
+    "name": "Rockbank & Plumpton (Melbourne Outer West)",
+    "state": "VIC",
+    "region": "City of Melton",
+    "lat": -37.7280,
+    "lon": 144.6520,
+    "default_radius_km": 4.0,
+    "planning_notes": "Rapidly developing Western Plains corridor along the Melton rail line and Western Freeway.",
+    "census_ref": {
+      "pop_2016": 3420,
+      "pop_2021": 14890,
+      "dwellings_2016": 1150,
+      "dwellings_2021": 4920,
+      "note": "ABS 2016 & 2021 Census POA 3335"
+    }
+  },
+  "syd-northwest": {
+    "key": "syd-northwest",
+    "postcode": "2765",
+    "city": "Sydney",
+    "name": "Marsden Park & Box Hill (North West Sydney)",
+    "state": "NSW",
+    "region": "Blacktown / The Hills",
+    "lat": -33.6840,
+    "lon": 150.8420,
+    "default_radius_km": 4.0,
+    "planning_notes": "Sydney North West Priority Growth Area transitioning from rural-residential lots to dense master-planned estates and business parks.",
+    "census_ref": {
+      "pop_2016": 20330,
+      "pop_2021": 44290,
+      "dwellings_2016": 6690,
+      "dwellings_2021": 14710,
+      "note": "ABS 2016 & 2021 Census POA 2765"
+    }
+  },
+  "syd-southwest": {
+    "key": "syd-southwest",
+    "postcode": "2557",
+    "city": "Sydney",
+    "name": "Oran Park & Gregory Hills (South West Sydney)",
+    "state": "NSW",
+    "region": "Camden Council",
+    "lat": -34.0050,
+    "lon": 150.7390,
+    "default_radius_km": 3.8,
+    "planning_notes": "Western Parkland City flagship growth centre transitioning rapidly from pastureland to suburban town centres.",
+    "census_ref": {
+      "pop_2016": 19510,
+      "pop_2021": 40180,
+      "dwellings_2016": 6350,
+      "dwellings_2021": 13200,
+      "note": "ABS 2016 & 2021 Census POA 2557"
+    }
+  },
+  "syd-aerotropolis": {
+    "key": "syd-aerotropolis",
+    "postcode": "2555",
+    "city": "Sydney",
+    "name": "Badgerys Creek & Bradfield (Western Sydney Airport)",
+    "state": "NSW",
+    "region": "Liverpool / Penrith",
+    "lat": -33.8900,
+    "lon": 150.7280,
+    "default_radius_km": 4.5,
+    "planning_notes": "Western Sydney International Airport runway, M12 motorway corridor, and Bradfield City Centre mega-infrastructure footprint.",
+    "census_ref": {
+      "pop_2016": 4520,
+      "pop_2021": 5190,
+      "dwellings_2016": 1490,
+      "dwellings_2021": 1710,
+      "note": "ABS 2016 & 2021 Census POA 2555 (infrastructure-led precinct)"
+    }
+  },
+  "syd-leppington": {
+    "key": "syd-leppington",
+    "postcode": "2179",
+    "city": "Sydney",
+    "name": "Leppington & Austral (South West Sydney)",
+    "state": "NSW",
+    "region": "Camden / Liverpool",
+    "lat": -33.9460,
+    "lon": 150.8080,
+    "default_radius_km": 3.8,
+    "planning_notes": "South West Rail Link corridor experiencing high-velocity subdivision of former agricultural smallholdings.",
+    "census_ref": {
+      "pop_2016": 6250,
+      "pop_2021": 21780,
+      "dwellings_2016": 2120,
+      "dwellings_2021": 7060,
+      "note": "ABS 2016 & 2021 Census POA 2179"
+    }
+  }
+}

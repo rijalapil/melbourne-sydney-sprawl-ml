@@ -37,11 +37,28 @@ A geospatial machine-learning portfolio project analyzing **historic vs. current
 
 ## Build Roadmap
 - [x] **Step 1:** Project setup, corridor definitions & repository structure
-- [ ] **Step 2:** Swath-verified Sentinel-2 STAC fetcher & cloud-masked compositing
+- [x] **Step 2:** Swath-verified Sentinel-2 STAC fetcher, SCL cloud masking & UTM metric grid alignment
 - [ ] **Step 3:** 20-feature spectral & multi-scale spatial texture engineering
 - [ ] **Step 4:** 4-model Spatial Block CV vs. Random CV benchmark & uncertainty mapping
 - [ ] **Step 5:** Sprawl metrics, DBSCAN hotspot clustering & 2025 → 2032 risk forecasting
 - [ ] **Step 6:** Interactive Melbourne vs. Sydney Streamlit dashboard & test suite
+
+---
+
+## Step 2 Preview: Aligned 20m Sentinel-2 Composites (2018 vs. 2025)
+
+**Greater Melbourne — Tarneit & Truganina (`3029`, `EPSG:32755`)**
+![Step 2 Melbourne Sentinel-2 Preview](docs/step2_melbourne_2018_2025.png)
+
+**Greater Sydney — Marsden Park & Box Hill (`2765`, `EPSG:32756`)**
+![Step 2 Sydney Sentinel-2 Preview](docs/step2_sydney_2018_2025.png)
+
+Run it yourself for any corridor:
+```bash
+PYTHONPATH=. python scripts/fetch_step2_preview.py --corridor mel-west --historic 2018 --current 2025
+PYTHONPATH=. python scripts/fetch_step2_preview.py --corridor syd-northwest --historic 2018 --current 2025
+pytest -v
+```
 
 ---
 
