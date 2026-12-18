@@ -1,62 +1,79 @@
 # 🛰️ Melbourne & Sydney Urban Sprawl ML Analytics
 
-A geospatial machine-learning portfolio project analyzing **historic vs. current urban development sprawl** across **Greater Melbourne (VIC)** and **Greater Sydney (NSW)** growth corridors using free **Sentinel-2** satellite imagery, **OpenStreetMap**, and **ABS Census** reference data.
+An end-to-end **geospatial machine-learning project & postcode-driven interactive web frontend** analyzing **historic vs. current urban development sprawl (2018 → 2025)** and forecasting **future urbanization risk (2025 → 2032)** across **Greater Melbourne (VIC)** and **Greater Sydney (NSW)**.
 
 ---
 
-## Project Goals
-1. **Satellite Land-Cover Segmentation:** Classify 20m Sentinel-2 imagery into 5 urban-planning classes (*Water, Tree Canopy / Bushland, Grassland / Paddock, Active Construction / Cleared Land, Urban / Built-Up*) using 20 spectral and multi-scale spatial texture features.
-2. **Spatial Cross-Validation & Multi-Model Benchmarking:** Compare 4 ML model families (`LogisticRegression`, `RandomForest`, `HistGradientBoosting`, `MLPNeuralNet`) under **Spatial Block CV** vs. **Random Stratified CV** to explicitly measure and prevent spatial data leakage.
-3. **Bi-Temporal Sprawl Analytics (2018 → 2025):** Quantify newly urbanized hectares, separate **Greenfield Sprawl** from **Urban Infill**, measure tree-canopy change, and cluster expansion hotspots with **DBSCAN** into exportable GeoJSON polygons.
-4. **Predictive Urban Sprawl Forecasting (2025 → 2032):** Train supervised spatial-growth models on observed `2018 → 2025` urbanization transitions (distance-to-urban-edge, multi-radius urban & construction density, vegetation cover) to forecast high-risk future development zones.
-5. **Interactive Map & ML Dashboard:** Package the pipeline into an interactive **Streamlit + Folium** web app with side-by-side **Melbourne vs. Sydney** benchmarking.
+## Interactive Postcode Frontend (`app.py`)
+Enter **any Australian postcode or suburb** (or click any of the 8 Melbourne & Sydney growth postcode presets: `3029`, `3978`, `3064`, `3335`, `2765`, `2557`, `2555`, `2179`) to inspect:
+* **🗺️ Interactive Postcode Map:** Leaflet map with toggleable Historic vs. Current Sentinel-2 imagery, ML Detected Sprawl, Predicted 2032 Sprawl Risk Heatmap, Epistemic Uncertainty, DBSCAN Hotspots, and OpenStreetMap local services (schools, parks, healthcare, retail, transit).
+* **🧠 ML Benchmark & 2032 Forecast Studio:** Live 4-model Spatial-CV vs. Random-CV leakage comparison, out-of-fold confusion matrix, held-out permutation feature importance, ROC curve, spatial drivers, and GeoJSON export of predicted high-risk zones.
+* **📊 Land-Use & Sprawl Split:** Historic vs. Current land-cover composition, Infill vs. Greenfield Sprawl ratio, and 5×5 Land-Use Transition Matrix.
+* **⚖️ Melbourne vs. Sydney Comparison:** Side-by-side benchmarking of any Melbourne postcode against any Sydney postcode.
+* **📄 Exports:** One-click download of Markdown reports (`.md`), DBSCAN Hotspots (`.geojson` / `.csv`), and full ML metrics (`.json`).
+
+```bash
+streamlit run app.py
+```
 
 ---
 
-## Target Study Corridors
-| City | Growth Corridor | Postcode | Council / Region |
-|---|---|---|---|
-| **Melbourne (VIC)** | Tarneit & Truganina (West) | `3029` | City of Wyndham |
-| **Melbourne (VIC)** | Clyde & Clyde North (South-East) | `3978` | City of Casey |
-| **Melbourne (VIC)** | Craigieburn & Mickleham (North) | `3064` | City of Hume |
-| **Melbourne (VIC)** | Rockbank & Plumpton (Outer West) | `3335` | City of Melton |
-| **Sydney (NSW)** | Marsden Park & Box Hill (North West) | `2765` | Blacktown / The Hills |
-| **Sydney (NSW)** | Oran Park & Gregory Hills (South West) | `2557` | Camden Council |
-| **Sydney (NSW)** | Badgerys Creek & Bradfield (Aerotropolis) | `2555` | Liverpool / Penrith |
-| **Sydney (NSW)** | Leppington & Austral (South West) | `2179` | Camden / Liverpool |
+## Verified Benchmark Results: Melbourne (`3029`) vs. Sydney (`2765`)
+
+### Greater Melbourne — Tarneit & Truganina (`3029`, City of Wyndham)
+![Tarneit & Truganina 2018 vs 2025](docs/melbourne_tarneit_2018_2025.png)
+
+### Greater Sydney — Marsden Park & Box Hill (`2765`, Blacktown / The Hills)
+![Marsden Park & Box Hill 2018 vs 2025](docs/sydney_marsden_park_2018_2025.png)
+
+| City | Corridor | Postcode | New Urban (ha) | Active Clearing (ha) | Greenfield Share | Winning ML Model | Spatial-CV F1 | 2032 Forecast (ROC-AUC) | High-Risk Land |
+|---|---|---:|---:|---:|---:|---|---:|---|---:|
+| **Melbourne** | Tarneit & Truganina (West) | `3029` | **650.4** | **119.3** | **58.7%** | `HistGradientBoosting` | `99.6%` | `RandomForest` (`0.714`) | **230.3 ha** |
+| **Sydney** | Marsden Park & Box Hill (NW) | `2765` | **190.8** | **5.7** | **43.7%** | `HistGradientBoosting` | `99.7%` | `LogisticRegression` (`0.866`) | **117.2 ha** |
 
 ---
 
-## Tech Stack
-* **Satellite & Geospatial:** `pystac-client`, `rasterio`, `shapely`, `pyproj` (Element84 AWS STAC Sentinel-2 L2A)
-* **Machine Learning:** `scikit-learn`, `scipy`, `numpy`, `pandas`
-* **Visualization & Interactive Maps:** `streamlit`, `folium`, `streamlit-folium`, `plotly`, `matplotlib`
-* **Testing & Reproducibility:** `pytest`, `git`
+## 4-Model Spatial-CV vs. Random-CV Leakage Diagnostics
+Comparing **Spatial Block Cross-Validation** (16 geographic blocks) against naive **Random Stratified CV** exposes spatial autocorrelation leakage (`MLPNeuralNet` drops **-13.6 pp** on unseen Melbourne blocks while gradient boosted trees generalize cleanly):
+
+![ML Diagnostics — Tarneit & Truganina (3029)](docs/melbourne_ml_diagnostics.png)
 
 ---
 
-## Build Roadmap
+## Predictive 2032 Sprawl Risk & Epistemic Uncertainty
+**Melbourne West (`3029`) — `ROC-AUC = 0.714`, `230.3 ha` High-Risk Undeveloped Land**
+![Melbourne 2032 Sprawl Forecast](docs/melbourne_sprawl_forecast.png)
+
+**North West Sydney (`2765`) — `ROC-AUC = 0.866`, `PR-AUC = 0.632`, `117.2 ha` High-Risk Land**
+![Sydney 2032 Sprawl Forecast](docs/sydney_sprawl_forecast.png)
+
+---
+
+## Completed Build Roadmap
 - [x] **Step 1:** Project setup, corridor definitions & repository structure
 - [x] **Step 2:** Swath-verified Sentinel-2 STAC fetcher, SCL cloud masking & UTM metric grid alignment
-- [ ] **Step 3:** 20-feature spectral & multi-scale spatial texture engineering
-- [ ] **Step 4:** 4-model Spatial Block CV vs. Random CV benchmark & uncertainty mapping
-- [ ] **Step 5:** Sprawl metrics, DBSCAN hotspot clustering & 2025 → 2032 risk forecasting
-- [ ] **Step 6:** Interactive Melbourne vs. Sydney Streamlit dashboard & test suite
+- [x] **Step 3:** 20-feature spectral & multi-scale spatial texture engineering (`src/features.py`)
+- [x] **Step 4:** 4-model Spatial Block CV vs. Random CV benchmark & uncertainty mapping (`src/ml_benchmark.py`)
+- [x] **Step 5:** Sprawl metrics, DBSCAN hotspot clustering & 2025 → 2032 risk forecasting (`src/change_detection.py`, `src/sprawl_forecast.py`)
+- [x] **Step 6:** Postcode-driven interactive Streamlit + Folium frontend (`app.py`), CLI (`cli.py`) & full test suite
 
 ---
 
-## Step 2 Preview: Aligned 20m Sentinel-2 Composites (2018 vs. 2025)
-
-**Greater Melbourne — Tarneit & Truganina (`3029`, `EPSG:32755`)**
-![Step 2 Melbourne Sentinel-2 Preview](docs/step2_melbourne_2018_2025.png)
-
-**Greater Sydney — Marsden Park & Box Hill (`2765`, `EPSG:32756`)**
-![Step 2 Sydney Sentinel-2 Preview](docs/step2_sydney_2018_2025.png)
-
-Run it yourself for any corridor:
+## Quickstart
 ```bash
-PYTHONPATH=. python scripts/fetch_step2_preview.py --corridor mel-west --historic 2018 --current 2025
-PYTHONPATH=. python scripts/fetch_step2_preview.py --corridor syd-northwest --historic 2018 --current 2025
+git clone https://github.com/rijalapil/melbourne-sydney-sprawl-ml.git
+cd melbourne-sydney-sprawl-ml
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. Launch the Postcode-Driven Interactive Frontend
+streamlit run app.py
+
+# 2. Run the Head-to-Head Melbourne vs. Sydney CLI Benchmark
+python cli.py --compare-mel-syd --historic 2018 --current 2025
+
+# 3. Run Automated Tests
 pytest -v
 ```
 
@@ -65,23 +82,24 @@ pytest -v
 ## Repository Structure
 ```text
 melbourne-sydney-sprawl-ml/
-├── data/          # Curated Melbourne & Sydney corridor metadata & local STAC cache (ignored in git)
-├── docs/          # Diagnostic plots, maps & benchmark figures
-├── notebooks/     # Step-by-step exploratory & modeling notebooks
-├── src/           # Modular Python ML & geospatial pipeline
-├── tests/         # Automated pytest unit & integration tests
-├── pyproject.toml
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Setup
-```bash
-git clone https://github.com/rijalapil/melbourne-sydney-sprawl-ml.git
-cd melbourne-sydney-sprawl-ml
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+├── app.py                     # Postcode-driven interactive Streamlit + Folium + Plotly frontend
+├── cli.py                     # Reproducible ML experiment runner & diagnostic figure generator
+├── data/
+│   └── corridors.json         # 8 Melbourne & Sydney growth corridors + ABS Census 2016/2021 ref
+├── docs/                      # Verified Sentinel-2, ML diagnostics & 2032 forecast visuals
+├── scripts/
+│   └── fetch_step2_preview.py # Step 2 standalone satellite preview script
+├── src/
+│   ├── corridors.py           # Postcode/corridor resolver + WGS84 bbox + live Nominatim fallback
+│   ├── satellite.py           # Swath-verified Sentinel-2 L2A STAC fetcher & UTM metric grid
+│   ├── features.py            # 20 spectral & multi-scale spatial texture features
+│   ├── ml_benchmark.py        # 4-model Spatial-CV vs Random-CV benchmark, permutation imp & entropy
+│   ├── sprawl_forecast.py     # 13-driver spatial proximity 2025->2032 sprawl risk forecaster
+│   ├── change_detection.py    # Sprawl quantification, infill/greenfield & DBSCAN hotspots
+│   ├── osm.py                 # OpenStreetMap Overpass local amenity extractor
+│   └── report.py              # Markdown, CSV, JSON, GeoJSON & city comparison builders
+├── tests/
+│   ├── test_step2_satellite.py
+│   └── test_ml_pipeline.py
+└── requirements.txt
 ```
